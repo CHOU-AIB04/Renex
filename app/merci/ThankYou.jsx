@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -57,13 +57,9 @@ const item = {
 };
 
 export default function ThankYou() {
-  // Fire the conversion again on the dedicated URL so Google Ads / Meta can
-  // also track this page as a destination-based conversion.
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.fbq) {
-      window.fbq("track", "Lead");
-    }
-  }, []);
+  // Pas de fbq("track","Lead") ici : le Lead Meta part de GTM (tag "Meta Pixel Lead",
+  // event DL generate_lead) avec un event_id deduplique avec le CAPI n8n. Un Lead
+  // envoye ici n'a pas d'event_id -> compte en double, et a chaque rechargement de /merci.
 
   return (
     <main className="relative flex min-h-[100dvh] items-center justify-center overflow-hidden bg-black px-5 py-20">
